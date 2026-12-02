@@ -157,7 +157,7 @@ export const SelectInput = forwardRef<HTMLButtonElement, SelectInputProps>(
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-0 right-0 z-50 mt-2 max-h-64 overflow-y-auto overflow-x-hidden rounded-2xl border border-night-border bg-night p-1.5 shadow-elegant backdrop-blur-xl"
+              className="absolute left-0 right-0 z-50 mt-2 max-h-64 overflow-y-auto overflow-x-hidden rounded-2xl border border-night-border bg-night p-1.5 shadow-elegant"
             >
               {allowEmpty && (
                 <li

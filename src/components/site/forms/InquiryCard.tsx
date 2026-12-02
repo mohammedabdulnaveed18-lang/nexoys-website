@@ -27,8 +27,8 @@ export function InquiryCard({
   children: ReactNode;
 }) {
   return (
-    <div className="glass-night relative rounded-[2rem] p-6 text-night-foreground shadow-elegant sm:p-8 md:p-10">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]"><div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gold/10 blur-3xl" /></div>
+    <div className="glass-night transform-gpu relative rounded-[2rem] p-6 text-night-foreground shadow-elegant sm:p-8 md:p-10">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]"><div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gold/10 blur-xl" /></div>
       <AnimatePresence mode="wait" initial={false}>
         {reference ? (
           <motion.div
