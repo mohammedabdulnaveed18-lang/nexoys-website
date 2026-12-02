@@ -9,22 +9,34 @@ import {
 const FAIL = "We couldn't send your request right now. Please try again, or email us directly.";
 
 async function sendEmailNotification(subject: string, payload: Record<string, unknown>) {
-  const accessKey = process.env["WEB3FORMS_ACCESS_KEY"];
-  if (!accessKey) return;
+  const apiKey = process.env["RESEND_API_KEY"];
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is missing");
+    return;
+  }
+
+  const htmlBody = Object.entries(payload)
+    .map(([key, value]) => `<p><strong>${key}:</strong> ${String(value)}</p>`)
+    .join("");
 
   try {
-    await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
-        access_key: accessKey,
+        from: "Nexoys Website <onboarding@resend.dev>",
+        to: ["nexoys.official@gmail.com"],
         subject,
-        from_name: "Nexoys Website",
-        ...payload,
+        html: `<h2>${subject}</h2>${htmlBody}`,
       }),
     });
+    const result = await res.json();
+    console.log("Resend response:", res.status, JSON.stringify(result));
   } catch (err) {
-    console.error("Web3Forms email notification failed:", err);
+    console.error("Resend email notification failed:", err);
   }
 }
 
