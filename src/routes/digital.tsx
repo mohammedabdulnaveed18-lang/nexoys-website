@@ -25,17 +25,21 @@ import {
   Server,
   Wrench,
 } from "lucide-react";
-import devImg from "@/assets/digital-developer.jpg";
-import teamImg from "@/assets/digital-team.jpg";
-import presentImg from "@/assets/digital-presenting.jpg";
-import supportImg from "@/assets/home-hero-team.jpg";
+import heroImg from "@/assets/digital-hero-developers.jpg";
+import discoverImg from "@/assets/digital-step-discover.jpg";
+import designImg from "@/assets/digital-step-design.jpg";
+import buildImg from "@/assets/digital-step-build.jpg";
+import supportImg from "@/assets/digital-step-launch.jpg";
+import statementImg from "@/assets/digital-statement.jpg";
+import stackPortraitImg from "@/assets/digital-stack-portrait.jpg";
+import stackDeskImg from "@/assets/digital-stack-desk.jpg";
 import { DigitalInquiryForm } from "@/components/site/forms/DigitalInquiryForm";
 import { contact } from "@/lib/contact";
 import type { DigitalInquiry } from "@/lib/inquiries";
 import { Button } from "@/components/ui/button";
 import { Reveal, SplitText, staggerChild, staggerParent } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
-import { Marquee } from "@/components/motion/Marquee";
+import { Marquee, MarqueeTrack } from "@/components/motion/Marquee";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/digital")({
@@ -77,10 +81,10 @@ const services: { icon: typeof Globe; title: string; text: string; service: Digi
 ];
 
 const steps = [
-  { no: "01", title: "Discover", role: "Project lead", quote: "We start by listening — your goals, your audience, and what success looks like for your business.", img: teamImg, pos: "object-[center_18%]", alt: "Team discussing a project around monitors" },
-  { no: "02", title: "Design", role: "Product designer", quote: "Wireframes become polished interfaces. You see every screen before a single line of code ships.", img: presentImg, pos: "object-[center_35%]", alt: "Designer presenting wireframes to the team" },
-  { no: "03", title: "Build", role: "Engineer", quote: "Clean, maintainable code — responsive frontends, reliable backends and well-structured APIs.", img: devImg, pos: "object-[center_30%]", alt: "Developer writing code at a laptop" },
-  { no: "04", title: "Launch & Support", role: "Support team", quote: "We optimise, launch and keep your site healthy with updates, checks and ongoing assistance.", img: supportImg, pos: "object-[82%_22%]", alt: "Nexoys team ready to support your launch" },
+  { no: "01", title: "Discover", role: "Project lead", quote: "We start by listening — your goals, your audience, and what success looks like for your business.", img: discoverImg, pos: "object-[center_55%]", alt: "Team workspace with laptops, notes and code on screen" },
+  { no: "02", title: "Design", role: "Product designer", quote: "Wireframes become polished interfaces. You see every screen before a single line of code ships.", img: designImg, pos: "object-[center_40%]", alt: "Design team reviewing colour palettes and layouts" },
+  { no: "03", title: "Build", role: "Engineer", quote: "Clean, maintainable code — responsive frontends, reliable backends and well-structured APIs.", img: buildImg, pos: "object-[center_30%]", alt: "Developer writing code across two monitors" },
+  { no: "04", title: "Launch & Support", role: "Support team", quote: "We optimise, launch and keep your site healthy with updates, checks and ongoing assistance.", img: supportImg, pos: "object-[center_50%]", alt: "Team reviewing performance charts together" },
 ];
 
 const devicon = (p: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${p}`;
@@ -189,7 +193,7 @@ function Hero() {
             transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 1 }}
             className="relative mx-auto aspect-[4/5] max-h-[34rem] w-full max-w-md overflow-hidden rounded-[2rem] shadow-elegant lg:max-w-none"
           >
-            <motion.img style={{ x: tx, scale: 1.12 }} src={devImg} alt="Developer building a responsive website" width={1600} height={1200} className="h-full w-full object-cover" />
+            <motion.img style={{ x: tx, scale: 1.12 }} src={heroImg} alt="Developer working at a laptop in a shared workspace" width={1280} height={1920} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-veil opacity-60" />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8 }} className="glass-night absolute -left-4 bottom-10 w-64 rounded-2xl p-4 animate-float md:-left-12">
@@ -301,7 +305,7 @@ function ZoomStatement() {
     <section ref={ref} className="relative h-[160vh] bg-background">
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
         <motion.div style={{ scale, borderRadius: radius }} className="relative h-full w-full overflow-hidden">
-          <img src={presentImg} alt="Designer explaining website wireframes to her team" loading="lazy" className="h-full w-full object-cover" />
+          <img src={statementImg} alt="Developer working late at a desk with multiple screens" width={2400} height={1600} loading="lazy" className="h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-veil" />
           <motion.div style={{ y: textY, opacity: textO }} className="absolute inset-x-0 bottom-0 mx-auto max-w-5xl px-6 pb-14 text-night-foreground md:pb-20">
             <p className="eyebrow text-gold">Who we work with</p>
@@ -397,15 +401,15 @@ function DigitalPage() {
           </Reveal>
         </div>
         <div className="relative mt-16 space-y-5 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-          <div className="marquee">
+          <MarqueeTrack speed={40}>
             {[...stackA, ...stackA].map((t, i) => <StackChip key={i} {...t} />)}
-          </div>
-          <div className="marquee-reverse">
+          </MarqueeTrack>
+          <MarqueeTrack reverse speed={40}>
             {[...stackB, ...stackB].map((t, i) => <StackChip key={i} {...t} />)}
-          </div>
+          </MarqueeTrack>
         </div>
         <div className="relative mx-auto mt-16 grid max-w-6xl gap-6 px-6 md:grid-cols-2">
-          <ParallaxImage src={teamImg} alt="Team reviewing a website build together" className="aspect-[4/5] rounded-[2rem]" width={1280} height={1600} />
+          <ParallaxImage src={stackPortraitImg} alt="Two developers collaborating on code" className="aspect-[4/5] rounded-[2rem]" strength={14} scaleRange={[1.06, 1.06, 1.06]} width={1280} height={1920} />
           <div className="flex flex-col justify-center gap-6">
             <Reveal>
               <p className="text-xl leading-relaxed md:text-2xl">
@@ -413,7 +417,7 @@ function DigitalPage() {
                 interfaces on top of Java, Spring Boot and Hibernate services, backed by MySQL, PostgreSQL or SQL Server.
               </p>
             </Reveal>
-            <ParallaxImage src={devImg} alt="Developer coding a responsive layout" className="aspect-[4/3] rounded-[2rem]" width={1600} height={1200} />
+            <ParallaxImage src={stackDeskImg} alt="Hands typing on a laptop while browsing a design portfolio" className="aspect-[4/3] rounded-[2rem]" imgClassName="object-[center_62%]" strength={14} scaleRange={[1.06, 1.06, 1.06]} width={1500} height={2245} />
           </div>
         </div>
       </section>

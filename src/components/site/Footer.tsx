@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { Marquee } from "@/components/motion/Marquee";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { contact } from "@/lib/contact";
@@ -39,6 +39,7 @@ export function Footer() {
           <div className="mt-6 flex gap-3">
             {[
               { label: "Chat on WhatsApp", href: contact.whatsappHref, Icon: MessageCircle, external: true },
+              { label: "Follow Nexoys on Instagram", href: "https://www.instagram.com/nexoys?evlk=azY2ajlhYXBtam1r", Icon: Instagram, external: true },
               { label: "Email Nexoys", href: `mailto:${contact.email}`, Icon: Mail, external: false },
               { label: "Call Nexoys", href: contact.phoneHref, Icon: Phone, external: false },
             ].map(({ label, href, Icon, external }) => (
@@ -70,7 +71,7 @@ export function Footer() {
           <Link to="/career" className={linkCls}>Overview</Link>
           <Link to="/career" hash="program-details" className={linkCls}>Programs</Link>
           <Link to="/career" hash="how-it-works" className={linkCls}>How it works</Link>
-          <Link to="/career" hash="pricing" className={linkCls}>Plans &amp; pricing</Link>
+          <Link to="/career" hash="pricing" className={linkCls}>Plans & pricing</Link>
           <Link to="/career" hash="inquiry" className={linkCls}>Book a consultation</Link>
         </nav>
 

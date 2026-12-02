@@ -21,14 +21,27 @@ export function PageCurtain() {
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.05 }}
           style={{ originY: 0 }}
         >
-          <motion.img
-            src="/nexoys-logo.svg"
-            alt=""
-            className="h-auto w-64 max-w-[75vw] object-contain"
+          <motion.div
+            className="flex items-center gap-4 px-6"
             initial={{ opacity: 1, scale: 1 }}
-            animate={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.4 }}
-          />
+          >
+            <img
+              src="/nexoys-mark.svg"
+              alt=""
+              loading="eager"
+              decoding="sync"
+              className="h-14 w-14 shrink-0 rounded-full object-contain sm:h-16 sm:w-16"
+            />
+            <img
+              src="/nexoys-logo.png"
+              alt="Nexoys"
+              loading="eager"
+              decoding="sync"
+              className="h-11 w-auto max-w-[65vw] object-contain sm:h-14"
+            />
+          </motion.div>
         </motion.div>
       </motion.div>
     </AnimatePresence>

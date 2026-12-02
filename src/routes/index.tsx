@@ -20,10 +20,10 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import heroImg from "@/assets/home-hero-office.jpg";
-import digitalImg from "@/assets/digital-team.jpg";
-import careerImg from "@/assets/career-consultant.jpg";
-import aboutImg from "@/assets/career-interview-prep.jpg";
+import heroImg from "@/assets/home-hero-workspace.jpg";
+import digitalImg from "@/assets/home-panel-digital.jpg";
+import careerImg from "@/assets/home-panel-career.jpg";
+import aboutImg from "@/assets/home-about-team.jpg";
 import { Button } from "@/components/ui/button";
 import { Reveal, SplitText, staggerChild, staggerParent } from "@/components/motion/Reveal";
 import { ScrollFillText } from "@/components/motion/ScrollFillText";
@@ -215,13 +215,13 @@ function HeroSplit() {
                     <div className="h-full w-full origin-[50%_18%] transition-transform duration-300 ease-[ease] will-change-transform group-hover:scale-[1.06]">
                       <motion.img
                         src={path.img}
-                        alt={path.key === "digital" ? "Team designing a website in a modern office" : "Career consultant explaining Nexoys services"}
+                        alt={path.key === "digital" ? "Developer writing code across two monitors" : "Consultant guiding a team through a career strategy"}
                         width={1280}
                         height={1600}
                         style={{ scale: panelImgScale }}
                         className={cn(
                           "h-full w-full origin-[50%_18%] object-cover transition-[filter] duration-700 group-hover:brightness-110",
-                          path.key === "digital" ? "object-[28%_0%]" : "object-[46%_0%]",
+                          path.key === "digital" ? "object-[85%_50%]" : "object-[50%_0%]",
                         )}
                       />
                     </div>
@@ -378,7 +378,7 @@ function Home() {
         <div className="pointer-events-none absolute inset-0 bg-paper-dots opacity-40" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative">
-            <ParallaxImage src={aboutImg} alt="Nexoys consultant talking with a client in a high-rise office" className="aspect-[4/3] rounded-[2rem] shadow-elegant lg:aspect-[5/6]" imgClassName="object-[30%_center]" width={1600} height={1200} />
+            <ParallaxImage src={aboutImg} alt="Team reviewing documents together around a table" className="aspect-[4/3] rounded-[2rem] shadow-elegant lg:aspect-[5/6]" imgClassName="object-[75%_center]" strength={30} scaleRange={[1.08, 1.08, 1.08]} width={1920} height={1280} />
             <div className="glass-light absolute -bottom-6 right-4 max-w-[14rem] rounded-2xl p-4 animate-float md:-right-6">
               <p className="eyebrow text-primary/70">Our promise</p>
               <p className="mt-2 font-display text-lg text-primary">Honest work. Clear progress. Real support.</p>

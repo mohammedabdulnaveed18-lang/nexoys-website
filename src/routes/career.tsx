@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowRight, BarChart3, Check, FileText, Mail, MessageCircle, Mic, Phone, Plus } from "lucide-react";
-import consultantImg from "@/assets/career-consultant.jpg";
-import candidateImg from "@/assets/career-candidate.jpg";
+import consultantImg from "@/assets/career-hero-team.jpg";
+import candidateImg from "@/assets/career-consultation.jpg";
 import { Button } from "@/components/ui/button";
 import { Reveal, SplitText, staggerChild, staggerParent } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
@@ -158,7 +158,7 @@ function CareerPage() {
             </Reveal>
           </div>
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <ParallaxImage src={consultantImg} alt="Nexoys career consultant explaining the career sprint" className="aspect-[4/5] max-h-[36rem] rounded-[2rem] shadow-elegant" imgClassName="object-top" width={1280} height={1600} priority />
+            <ParallaxImage src={consultantImg} alt="Consultant walking a team through a career strategy" className="aspect-[4/5] max-h-[36rem] rounded-[2rem] shadow-elegant" imgClassName="object-top" strength={12} scaleRange={[1.06, 1.06, 1.06]} width={1280} height={1707} priority />
             <div className="glass-light absolute -left-3 bottom-8 rounded-2xl p-4 animate-float md:-left-8">
               <b className="font-display text-4xl text-primary"><CountUp to={10} /></b>
               <p className="text-xs text-muted-foreground">targeted applications / day<br />on application-heavy plans</p>
@@ -214,7 +214,7 @@ function CareerPage() {
               ))}
             </motion.ul>
           </div>
-          <ParallaxImage src={candidateImg} alt="Smiling professional working on her laptop in a bright office" className="aspect-[4/3] w-full rounded-[2rem] shadow-elegant" zoom={false} strength={20} width={1600} height={1200} />
+          <ParallaxImage src={candidateImg} alt="Career consultant in a one-to-one session with a candidate" className="aspect-[4/3] w-full rounded-[2rem] shadow-elegant" zoom={false} strength={20} width={1920} height={1280} />
         </div>
       </section>
 

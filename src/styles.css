@@ -309,13 +309,15 @@ html.lenis, html.lenis body { height: auto; }
 @utility marquee {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  will-change: transform;
+  animation: marquee 90s linear infinite;
 }
 
 @utility marquee-reverse {
   display: flex;
   width: max-content;
-  animation: marquee 36s linear infinite reverse;
+  will-change: transform;
+  animation: marquee 100s linear infinite reverse;
 }
 
 @utility animate-float {
@@ -338,8 +340,8 @@ html.lenis, html.lenis body { height: auto; }
   to { background-position: 200% center; }
 }
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0); }

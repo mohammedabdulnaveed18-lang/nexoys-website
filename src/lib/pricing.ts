@@ -42,7 +42,7 @@ export const plans: Plan[] = [
       "Managed application assistance",
       "Application tracking",
       "Weekly progress reports",
-      "Up to 10 targeted applications/day",
+      "10 targeted applications/day",
     ],
   },
   {
