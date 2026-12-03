@@ -222,13 +222,13 @@ html.lenis, html.lenis body { height: auto; }
 
 @utility glass-night {
   background: color-mix(in oklab, var(--night) 90%, transparent);
-  backdrop-filter: blur(6px);
+  
   border: 1px solid var(--night-border);
 }
 
 @utility glass-light {
   background: color-mix(in oklab, var(--ivory) 72%, transparent);
-  backdrop-filter: blur(6px);
+  
   border: 1px solid color-mix(in oklab, var(--primary) 10%, transparent);
 }
 
@@ -237,7 +237,7 @@ html.lenis, html.lenis body { height: auto; }
   width: 100%;
   border-radius: 0.875rem;
   border: 1px solid var(--night-border);
-  background: color-mix(in oklab, var(--night-2) 45%, transparent);
+  background: var(--night-2);
   color: var(--night-foreground);
   padding: 0.85rem 1rem;
   font-size: 0.95rem;
