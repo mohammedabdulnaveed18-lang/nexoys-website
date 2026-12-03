@@ -221,14 +221,14 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @utility glass-night {
-  background: color-mix(in oklab, var(--night) 55%, transparent);
-  backdrop-filter: blur(18px) saturate(140%);
+  background: color-mix(in oklab, var(--night) 90%, transparent);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--night-border);
 }
 
 @utility glass-light {
   background: color-mix(in oklab, var(--ivory) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(6px);
   border: 1px solid color-mix(in oklab, var(--primary) 10%, transparent);
 }
 
